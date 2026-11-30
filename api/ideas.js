@@ -1,57 +1,65 @@
-export default async function handler(req, res) {
-  const OWNER = 'FavoriteDevX';
-  const REPO = 'git-forums';
-  const TOKEN = process.env.GITHUB_TOKEN;
+export async function GET() {
+  const res = await fetch('https://github.com', {
+    headers: {
+      'Authorization': `Bearer ${process.env.GITHUB_TOKEN}`,
+      'Accept': 'application/vnd.github+json',
+      'User-Agent': 'FavoriteDevX-GitForums'
+    }
+  });
+  const data = await res.json();
+  const ideas = Array.isArray(data) ? data.filter(i => !i.pull_request) : [];
+  return Response.json(ideas, { status: res.status });
+}
 
-  const headers = {
-    'Authorization': `Bearer ${TOKEN}`,
-    'Accept': 'application/vnd.github+json',
-    'Content-Type': 'application/json',
-    'User-Agent': 'FavoriteDevX-GitForums'
-  };
+export async function POST(request) {
+  try {
+    const body = await request.json();
+    const { title, description, author } = body || {};
 
-  if (req.method === 'GET') {
-    const response = await fetch(`https://github.com{OWNER}/${REPO}/issues?state=open&per_page=100`, { headers });
-    const data = await response.json();
-    const ideas = Array.isArray(data) ? data.filter(item => !item.pull_request) : [];
-    return res.status(200).json(ideas);
-  }
-
-  if (req.method === 'POST') {
-    const { title, description, author } = req.body || {};
     if (!title || !title.trim()) {
-      return res.status(400).json({ error: 'Title is required' });
+      return Response.json({ error: 'Title is required' }, { status: 400 });
     }
 
     const formattedBody = `${description ? description.trim() : 'No description provided.'}\n\n---\n*Submitted via FavoriteDevX Forum by **${author && author.trim() ? author.trim() : 'Anonymous'}***`;
 
-    const response = await fetch(`https://github.com{OWNER}/${REPO}/issues`, {
+    const res = await fetch('https://github.com', {
       method: 'POST',
-      headers,
+      headers: {
+        'Authorization': `Bearer ${process.env.GITHUB_TOKEN}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+        'User-Agent': 'FavoriteDevX-GitForums'
+      },
       body: JSON.stringify({
         title: title.trim(),
-        body: formattedBody,
-        labels: ['community-idea']
+        body: formattedBody
       })
     });
 
-    const created = await response.json();
-    return res.status(response.status).json(created);
+    const data = await res.json();
+    return Response.json(data, { status: res.status });
+  } catch (err) {
+    return Response.json({ error: err.message }, { status: 500 });
   }
+}
 
-  if (req.method === 'PATCH') {
-    const { issueNumber } = req.body || {};
-    if (!issueNumber) return res.status(400).json({ error: 'Missing issueNumber' });
-
-    const response = await fetch(`https://github.com{OWNER}/${REPO}/issues/${issueNumber}/reactions`, {
+export async function PATCH(request) {
+  try {
+    const { issueNumber } = await request.json();
+    const res = await fetch(`https://github.com/${issueNumber}/reactions`, {
       method: 'POST',
-      headers,
+      headers: {
+        'Authorization': `Bearer ${process.env.GITHUB_TOKEN}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+        'User-Agent': 'FavoriteDevX-GitForums'
+      },
       body: JSON.stringify({ content: '+1' })
     });
 
-    const reaction = await response.json();
-    return res.status(response.status).json(reaction);
+    const data = await res.json();
+    return Response.json(data, { status: res.status });
+  } catch (err) {
+    return Response.json({ error: err.message }, { status: 500 });
   }
-
-  return res.status(405).json({ error: 'Method not allowed' });
 }
