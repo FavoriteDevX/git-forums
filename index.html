@@ -3,183 +3,430 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FavoriteDevX — Project & Video Ideas Forum</title>
+  <title>FavoriteDevX — Community & Idea Forums</title>
   <style>
     :root {
-      --bg-color: #0d1117;
-      --card-bg: #161b22;
-      --border-color: #30363d;
-      --text-main: #c9d1d9;
-      --text-muted: #8b949e;
-      --accent: #238636;
-      --accent-hover: #2ea043;
-      --link-color: #58a6ff;
+      --bg-page: #000000;
+      --bg-nav: rgba(29, 29, 31, 0.85);
+      --bg-card: #161617;
+      --bg-card-hover: #1d1d1f;
+      --bg-pill: #2c2c2e;
+      --border: rgba(255, 255, 255, 0.12);
+      --text-primary: #f5f5f7;
+      --text-secondary: #86868b;
+      --accent-blue: #0071e3;
+      --accent-blue-hover: #0077ed;
+      --upvote-orange: #ff4500;
+      --radius-lg: 18px;
+      --radius-md: 12px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      line-height: 1.6;
-      padding: 40px 20px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
     }
 
-    .container {
-      max-width: 820px;
+    /* Apple Developer Top Navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg-nav);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-inner {
+      max-width: 1024px;
       margin: 0 auto;
-    }
-
-    header {
+      padding: 0 22px;
+      height: 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 24px;
-      margin-bottom: 24px;
+      font-size: 0.8rem;
     }
 
-    .profile-info {
+    .nav-brand {
       display: flex;
       align-items: center;
-      gap: 16px;
-    }
-
-    .avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      border: 2px solid var(--border-color);
-    }
-
-    h1 {
-      font-size: 1.5rem;
-      color: #ffffff;
-    }
-
-    .subtitle {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-    }
-
-    .subtitle a {
-      color: var(--link-color);
-      text-decoration: none;
-    }
-
-    .subtitle a:hover {
-      text-decoration: underline;
-    }
-
-    .cta-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 24px;
-      margin-bottom: 32px;
-    }
-
-    .cta-box h2 {
-      font-size: 1.2rem;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .cta-box p {
-      color: var(--text-muted);
-      margin-bottom: 18px;
-      font-size: 0.95rem;
-    }
-
-    .actions {
-      display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background-color: var(--accent);
-      color: #ffffff;
-      padding: 10px 18px;
-      border-radius: 6px;
-      text-decoration: none;
+      gap: 8px;
       font-weight: 600;
       font-size: 0.95rem;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav-brand img {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: #d2d2d7;
+      text-decoration: none;
+      font-size: 0.78rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 720px) {
+      .nav-links a.hide-mobile { display: none; }
+    }
+
+    .btn-apple-nav {
+      background: var(--accent-blue);
+      color: #ffffff !important;
+      padding: 4px 12px;
+      border-radius: 980px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      text-decoration: none;
       transition: background 0.2s;
     }
 
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
+    .btn-apple-nav:hover {
+      background: var(--accent-blue-hover);
     }
 
-    .btn-secondary {
-      background-color: #21262d;
-      color: var(--text-main);
-      border: 1px solid var(--border-color);
-      padding: 10px 18px;
+    /* Full-Width Cover Hero (Apple Developer Community Layout) */
+    .hero-banner {
+      position: relative;
+      width: 100%;
+      min-height: 520px;
+      background-color: #202124;
+      background-image:
+        linear-gradient(180deg, rgba(24, 25, 28, 0.92) 0%, rgba(24, 25, 28, 0.65) 42%, rgba(24, 25, 28, 0.15) 75%, rgba(0, 0, 0, 0.95) 100%),
+        url('./banner.png');
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      padding: 68px 24px 180px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-content {
+      max-width: 760px;
+      z-index: 2;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.35rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.12;
+      color: #ffffff;
+      margin-bottom: 16px;
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-banner p {
+      font-size: clamp(1.02rem, 2vw, 1.22rem);
+      color: #e8e8ed;
+      max-width: 600px;
+      margin: 0 auto 26px;
+      font-weight: 400;
+      line-height: 1.45;
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-hero-primary {
+      background: var(--accent-blue);
+      color: #ffffff;
+      padding: 10px 22px;
+      border-radius: 980px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .btn-hero-primary:hover { background: var(--accent-blue-hover); }
+
+    .btn-hero-secondary {
+      background: rgba(29, 29, 31, 0.72);
+      backdrop-filter: blur(12px);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 10px 22px;
+      border-radius: 980px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .btn-hero-secondary:hover {
+      background: rgba(44, 44, 46, 0.9);
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* Main Grid (Reddit-style Feed + Sidebar) */
+    .main-grid {
+      max-width: 1024px;
+      margin: 44px auto 64px;
+      padding: 0 22px;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+    .feed-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      margin-bottom: 16px;
+    }
+
+    .sort-tabs { display: flex; gap: 8px; }
+
+    .sort-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 980px;
+      cursor: pointer;
+    }
+
+    .sort-btn.active, .sort-btn:hover {
+      background: var(--bg-pill);
+      color: var(--text-primary);
+    }
+
+    .post-count { font-size: 0.82rem; color: var(--text-secondary); }
+
+    .feed-list { display: flex; flex-direction: column; gap: 14px; }
+
+    .post-card {
+      display: flex;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .post-card:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .vote-column {
+      width: 56px;
+      background: rgba(255, 255, 255, 0.02);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 0;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .vote-btn {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      padding: 4px 8px;
       border-radius: 6px;
       text-decoration: none;
+    }
+
+    .vote-btn:hover {
+      color: var(--upvote-orange);
+      background: rgba(255, 69, 0, 0.12);
+    }
+
+    .vote-score { font-size: 0.85rem; font-weight: 700; color: var(--text-primary); }
+
+    .post-content { padding: 18px 20px; flex: 1; min-width: 0; }
+
+    .post-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .post-meta img { width: 20px; height: 20px; border-radius: 50%; }
+
+    .tag-pill {
+      background: rgba(0, 113, 227, 0.18);
+      color: #2997ff;
+      padding: 2px 10px;
+      border-radius: 980px;
+      font-size: 0.74rem;
       font-weight: 600;
-      font-size: 0.95rem;
-      transition: border-color 0.2s;
     }
 
-    .btn-secondary:hover {
-      border-color: #8b949e;
+    .post-title { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
+    .post-title a { color: var(--text-primary); text-decoration: none; }
+    .post-title a:hover { color: #2997ff; }
+
+    .post-excerpt {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
     }
 
-    .forum-section {
-      background: var(--card-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 24px;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 40px;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
-    footer a {
-      color: var(--link-color);
+    .post-footer { display: flex; align-items: center; gap: 16px; font-size: 0.82rem; }
+    .post-footer a {
+      color: var(--text-secondary);
       text-decoration: none;
+      padding: 4px 8px;
+      border-radius: 6px;
     }
+    .post-footer a:hover { background: var(--bg-pill); color: var(--text-primary); }
+
+    .sidebar { display: flex; flex-direction: column; gap: 18px; }
+
+    .side-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .side-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 10px; color: var(--text-primary); }
+    .side-card p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px; }
+
+    .rules-list { list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 0.85rem; color: var(--text-secondary); }
+    .rules-list li { padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+    .rules-list li:last-child { border-bottom: none; padding-bottom: 0; }
+    .rules-list strong { color: var(--text-primary); }
+
+    .lounge-section { max-width: 1024px; margin: 0 auto 64px; padding: 0 22px; }
+    .lounge-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; }
+    .lounge-header { margin-bottom: 20px; }
+    .lounge-header h2 { font-size: 1.4rem; font-weight: 600; }
+    .lounge-header p { font-size: 0.9rem; color: var(--text-secondary); }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 24px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      color: var(--text-secondary);
+    }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 24px; text-align: center; font-size: 0.82rem; color: var(--text-secondary); }
+    footer a { color: var(--text-primary); text-decoration: none; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="profile-info">
-        <img class="avatar" src="https://githubusercontent.com" alt="FavoriteDevX">
-        <div>
-          <h1>🎯 FavoriteDevX Idea Forum</h1>
-          <p class="subtitle">Submit project & video ideas for <a href="https://github.com/FavoriteDevX" target="_blank">@FavoriteDevX</a></p>
-        </div>
-      </div>
-    </header>
 
-    <div class="cta-box">
-      <h2>💡 Got a crazy project or video concept?</h2>
-      <p>Drop your idea below! Whether it's an app, an animation, a 3D experiment, or a dev tool to react to, submit it via GitHub Discussions and let the community upvote the best ones.</p>
-      <div class="actions">
-        <a class="btn-primary" href="https://github.com" target="_blank">+ Submit a New Idea</a>
-        <a class="btn-secondary" href="https://github.com" target="_blank">Browse All Ideas on GitHub</a>
+  <nav>
+    <div class="nav-inner">
+      <a class="nav-brand" href="#">
+        <img src="https://githubusercontent.com" alt="FavoriteDevX">
+        <span>FavoriteDevX <span style="font-weight: 400; color: #a1a1a6;">Developer</span></span>
+      </a>
+      <div class="nav-links">
+        <a class="hide-mobile" href="#ideas-feed">Ideas Board</a>
+        <a class="hide-mobile" href="#live-lounge">Community</a>
+        <a class="hide-mobile" href="https://github.com" target="_blank">Projects</a>
+        <a class="hide-mobile" href="https://github.com" target="_blank">Forums</a>
+        <a class="hide-mobile" href="https://github.com" target="_blank">GitHub</a>
+        <a class="btn-apple-nav" href="https://github.com/new?category=ideas" target="_blank">Submit Idea</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero-banner">
+    <div class="hero-content">
+      <h1>Connect with the FavoriteDevX community</h1>
+      <p>The developer community is where creators and viewers come together to pitch ideas, vote on projects, and build what comes next.</p>
+      <div class="hero-actions">
+        <a class="btn-hero-primary" href="https://github.com/new?category=ideas" target="_blank">+ Post a New Idea</a>
+        <a class="btn-hero-secondary" href="https://github.com" target="_blank">Browse Discussions</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-grid" id="ideas-feed">
+    <div>
+      <div class="feed-controls">
+        <div class="sort-tabs">
+          <button class="sort-btn active" onclick="sortPosts('top', this)">🔥 Top Voted</button>
+          <button class="sort-btn" onclick="sortPosts('new', this)">✨ Latest</button>
+        </div>
+        <span class="post-count" id="post-count">Loading ideas...</span>
+      </div>
+
+      <div class="feed-list" id="feed-list">
+        <div class="empty-state">Fetching community ideas from GitHub...</div>
       </div>
     </div>
 
-    <div class="forum-section">
-      <!-- SUBSTITUA OS VALORES 'data-repo-id' E 'data-category-id' PELOS SEUS IDs GERADOS NO GISCUS.APP -->
+    <aside class="sidebar">
+      <div class="side-card">
+        <h3>About this Forum</h3>
+        <p>Welcome to the official idea tracker for Davi Schulze (@FavoriteDevX). Every card on the left syncs directly with GitHub Discussions.</p>
+        <a class="btn-apple-nav" style="display: block; text-align: center; padding: 10px; font-size: 0.88rem;" href="https://github.com/new?category=ideas" target="_blank">Create Discussion</a>
+      </div>
+
+      <div class="side-card">
+        <h3>Submission Guidelines</h3>
+        <ul class="rules-list">
+          <li><strong>1. Be descriptive:</strong> Explain what the app, animation, or video reaction should look like.</li>
+          <li><strong>2. Vote with reactions:</strong> Click upvote on any card to add a 👍 or 🚀 on GitHub.</li>
+          <li><strong>3. Keep it creative:</strong> Weird tools, macOS apps, Android experiments, and wild challenges are welcome.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+  <section class="lounge-section" id="live-lounge">
+    <div class="lounge-box">
+      <div class="lounge-header">
+        <h2>Quick Reactions &amp; Community Lounge</h2>
+        <p>Sign in with GitHub below to leave a quick comment or react directly without leaving the page.</p>
+      </div>
       <script src="https://giscus.app"
         data-repo="FavoriteDevX/git-forums"
         data-repo-id="R_kgDOWBjksA"
@@ -191,16 +438,108 @@
         data-reactions-enabled="1"
         data-emit-metadata="0"
         data-input-position="top"
-        data-theme="dark"
+        data-theme="dark_dimmed"
         data-lang="en"
         crossorigin="anonymous"
         async>
       </script>
     </div>
+  </section>
 
-    <footer>
-      Built by <a href="https://github.com/FavoriteDevX" target="_blank">Davi Schulze (@FavoriteDevX)</a> • Powered by GitHub Discussions & Vercel
-    </footer>
-  </div>
+  <footer>
+    Copyright © 2026 <a href="https://github.com" target="_blank">Davi Schulze (@FavoriteDevX)</a>. Powered by GitHub Discussions &amp; Vercel.
+  </footer>
+
+  <script>
+    let allDiscussions = [];
+
+    async function loadGitHubIdeas() {
+      const feedList = document.getElementById('feed-list');
+      const countLabel = document.getElementById('post-count');
+
+      try {
+        const res = await fetch('https://github.com');
+        if (!res.ok) throw new Error('API fallback');
+        
+        const data = await res.json();
+        allDiscussions = data;
+        countLabel.textContent = data.length + (data.length === 1 ? ' idea' : ' ideas');
+        renderPosts(allDiscussions);
+      } catch (err) {
+        countLabel.textContent = 'Live Sync Ready';
+        feedList.innerHTML =
+          '<div class="empty-state">' +
+            '<h3 style="color: #f5f5f7; margin-bottom: 8px;">No ideas posted yet — be the first!</h3>' +
+            '<p style="margin-bottom: 18px;">Click the button below to submit the very first project or video idea on GitHub Discussions.</p>' +
+            '<a class="btn-hero-primary" href="https://github.com/git-forums/discussions/new?category=ideas" target="_blank">+ Submit First Idea</a>' +
+          '</div>';
+      }
+    }
+
+    function renderPosts(posts) {
+      const feedList = document.getElementById('feed-list');
+      if (!posts || posts.length === 0) {
+        feedList.innerHTML =
+          '<div class="empty-state">' +
+            '<h3 style="color: #f5f5f7; margin-bottom: 8px;">No ideas posted yet</h3>' +
+            '<p style="margin-bottom: 18px;">Start the conversation by submitting your idea on GitHub.</p>' +
+            '<a class="btn-hero-primary" href="https://github.com/git-forums/discussions/new?category=ideas" target="_blank">+ Submit First Idea</a>' +
+          '</div>';
+        return;
+      }
+
+      feedList.innerHTML = posts.map(function(post) {
+        const votes = post.reactions ? post.reactions.total_count : 0;
+        const date = new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        const categoryName = post.category ? post.category.name : 'Idea';
+        const cleanBody = (post.body || 'No description provided.').replace(/[#>*`]/g, '');
+
+        return (
+          '<article class="post-card">' +
+            '<div class="vote-column">' +
+              '<a class="vote-btn" href="' + post.html_url + '" target="_blank" title="Upvote on GitHub">▲</a>' +
+              '<span class="vote-score">' + votes + '</span>' +
+            '</div>' +
+            '<div class="post-content">' +
+              '<div class="post-meta">' +
+                '<img src="' + post.user.avatar_url + '" alt="' + post.user.login + '">' +
+                '<span>Posted by <strong>@' + post.user.login + '</strong></span>' +
+                '<span>•</span>' +
+                '<span>' + date + '</span>' +
+                '<span class="tag-pill">' + categoryName + '</span>' +
+              '</div>' +
+              '<h2 class="post-title">' +
+                '<a href="' + post.html_url + '" target="_blank">' + post.title + '</a>' +
+              '</h2>' +
+              '<p class="post-excerpt">' + cleanBody + '</p>' +
+              '<div class="post-footer">' +
+                '<a href="' + post.html_url + '" target="_blank">💬 ' + post.comments + ' Comments</a>' +
+                '<a href="' + post.html_url + '" target="_blank">👍 React / Vote</a>' +
+              '</div>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    function sortPosts(type, btn) {
+      document.querySelectorAll('.sort-btn').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+
+      const sorted = allDiscussions.slice();
+      if (type === 'top') {
+        sorted.sort(function(a, b) {
+          return (b.reactions ? b.reactions.total_count : 0) - (a.reactions ? a.reactions.total_count : 0);
+        });
+      } else {
+        sorted.sort(function(a, b) {
+          return new Date(b.created_at) - new Date(a.created_at);
+        });
+      }
+      renderPosts(sorted);
+    }
+
+    loadGitHubIdeas();
+  </script>
 </body>
 </html>
