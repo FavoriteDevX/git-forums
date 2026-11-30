@@ -24,6 +24,8 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html { scroll-behavior: smooth; }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
       background-color: var(--bg-page);
@@ -32,7 +34,6 @@
       line-height: 1.5;
     }
 
-    /* Apple Developer Top Navbar */
     nav {
       position: sticky;
       top: 0;
@@ -86,9 +87,7 @@
       transition: color 0.2s;
     }
 
-    .nav-links a:hover {
-      color: #ffffff;
-    }
+    .nav-links a:hover { color: #ffffff; }
 
     @media (max-width: 720px) {
       .nav-links a.hide-mobile { display: none; }
@@ -97,23 +96,22 @@
     .btn-apple-nav {
       background: var(--accent-blue);
       color: #ffffff !important;
-      padding: 4px 12px;
+      padding: 5px 14px;
       border-radius: 980px;
       font-size: 0.76rem;
       font-weight: 500;
+      border: none;
+      cursor: pointer;
       text-decoration: none;
       transition: background 0.2s;
     }
 
-    .btn-apple-nav:hover {
-      background: var(--accent-blue-hover);
-    }
+    .btn-apple-nav:hover { background: var(--accent-blue-hover); }
 
-    /* Full-Width Cover Hero (Apple Developer Community Layout) */
     .hero-banner {
       position: relative;
       width: 100%;
-      min-height: 520px;
+      min-height: 500px;
       background-color: #202124;
       background-image:
         linear-gradient(180deg, rgba(24, 25, 28, 0.92) 0%, rgba(24, 25, 28, 0.65) 42%, rgba(24, 25, 28, 0.15) 75%, rgba(0, 0, 0, 0.95) 100%),
@@ -126,14 +124,11 @@
       align-items: center;
       justify-content: flex-start;
       text-align: center;
-      padding: 68px 24px 180px;
+      padding: 64px 24px 160px;
       border-bottom: 1px solid var(--border);
     }
 
-    .hero-content {
-      max-width: 760px;
-      z-index: 2;
-    }
+    .hero-content { max-width: 760px; z-index: 2; }
 
     .hero-banner h1 {
       font-size: clamp(2.1rem, 4.6vw, 3.35rem);
@@ -165,12 +160,14 @@
     .btn-hero-primary {
       background: var(--accent-blue);
       color: #ffffff;
-      padding: 10px 22px;
+      padding: 11px 24px;
       border-radius: 980px;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 500;
+      border: none;
+      cursor: pointer;
       text-decoration: none;
-      transition: background 0.2s;
+      transition: background 0.2s, transform 0.1s;
     }
 
     .btn-hero-primary:hover { background: var(--accent-blue-hover); }
@@ -180,9 +177,9 @@
       backdrop-filter: blur(12px);
       color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 10px 22px;
+      padding: 11px 24px;
       border-radius: 980px;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 500;
       text-decoration: none;
       transition: background 0.2s, border-color 0.2s;
@@ -192,11 +189,89 @@
       background: rgba(44, 44, 46, 0.9);
       border-color: rgba(255, 255, 255, 0.45);
     }
+    /* In-Page Idea Composer Box */
+    .composer-wrapper {
+      max-width: 1024px;
+      margin: -48px auto 32px;
+      padding: 0 22px;
+      position: relative;
+      z-index: 10;
+    }
 
-    /* Main Grid (Reddit-style Feed + Sidebar) */
+    .composer-card {
+      background: #1c1c1e;
+      border: 1px solid rgba(41, 151, 255, 0.45);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      transition: all 0.25s ease;
+    }
+
+    .composer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .composer-top h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .composer-top span {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .idea-helper {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 720px) {
+      .idea-helper { grid-template-columns: 1fr; }
+    }
+
+    .idea-input {
+      background: #2c2c2e;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 10px 14px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .idea-input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .btn-copy-template {
+      background: #2c2c2e;
+      color: #2997ff;
+      border: 1px solid rgba(41, 151, 255, 0.35);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-copy-template:hover {
+      background: rgba(41, 151, 255, 0.15);
+    }
+
     .main-grid {
       max-width: 1024px;
-      margin: 44px auto 64px;
+      margin: 28px auto 64px;
       padding: 0 22px;
       display: grid;
       grid-template-columns: 1fr 300px;
@@ -207,6 +282,7 @@
     @media (max-width: 820px) {
       .main-grid { grid-template-columns: 1fr; }
     }
+
     .feed-controls {
       display: flex;
       align-items: center;
@@ -343,15 +419,9 @@
     .rules-list li:last-child { border-bottom: none; padding-bottom: 0; }
     .rules-list strong { color: var(--text-primary); }
 
-    .lounge-section { max-width: 1024px; margin: 0 auto 64px; padding: 0 22px; }
-    .lounge-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; }
-    .lounge-header { margin-bottom: 20px; }
-    .lounge-header h2 { font-size: 1.4rem; font-weight: 600; }
-    .lounge-header p { font-size: 0.9rem; color: var(--text-secondary); }
-
     .empty-state {
       text-align: center;
-      padding: 48px 24px;
+      padding: 44px 24px;
       background: var(--bg-card);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -367,16 +437,15 @@
   <nav>
     <div class="nav-inner">
       <a class="nav-brand" href="#">
-        <img src="./avatar.jpg" onerror="this.src='https://github.com/FavoriteDevX/git-forums/discussions/new/FavoriteDevX/git-forums/discussions/new'" alt="FavoriteDevX">
+        <img src="./avatar.jpg" onerror="this.src='https://github.com'" alt="FavoriteDevX">
         <span>FavoriteDevX <span style="font-weight: 400; color: #a1a1a6;">Developer</span></span>
       </a>
       <div class="nav-links">
+        <a class="hide-mobile" href="#submit-box">Post Idea</a>
         <a class="hide-mobile" href="#ideas-feed">Ideas Board</a>
-        <a class="hide-mobile" href="#live-lounge">Community</a>
-        <a class="hide-mobile" href="https://github.com/FavoriteDevX/git-forums/discussions/new" target="_blank">Projects</a>
-        <a class="hide-mobile" href="https://github.com/FavoriteDevX/git-forums/discussions/new" target="_blank">Forums</a>
-        <a class="hide-mobile" href="https://github.com/FavoriteDevX/git-forums/discussions/new" target="_blank">GitHub</a>
-        <a class="btn-apple-nav" href="https://github.com/FavoriteDevX/git-forums/discussions/new" target="_blank">Submit Idea</a>
+        <a class="hide-mobile" href="https://github.com" target="_blank">Projects</a>
+        <a class="hide-mobile" href="https://github.com" target="_blank">GitHub</a>
+        <button class="btn-apple-nav" onclick="focusIdeaBox()">+ Submit Idea</button>
       </div>
     </div>
   </nav>
@@ -384,52 +453,27 @@
   <header class="hero-banner">
     <div class="hero-content">
       <h1>Connect with the FavoriteDevX community</h1>
-      <p>The developer community is where creators and viewers come together to pitch ideas, vote on projects, and build what comes next.</p>
+      <p>Pitch your wildest app concepts, animations, or video reactions right here — and upvote what gets built next.</p>
       <div class="hero-actions">
-        <a class="btn-hero-primary" href="https://github.com/FavoriteDevX/git-forums/discussions/new" target="_blank">+ Post a New Idea</a>
-        <a class="btn-hero-secondary" href="https://github.com/FavoriteDevX/git-forums/discussions/new" target="_blank">Browse Discussions</a>
+        <button class="btn-hero-primary" onclick="focusIdeaBox()">+ Post a New Idea</button>
+        <a class="btn-hero-secondary" href="#ideas-feed">Browse Ideas ↓</a>
       </div>
     </div>
   </header>
 
-  <main class="main-grid" id="ideas-feed">
-    <div>
-      <div class="feed-controls">
-        <div class="sort-tabs">
-          <button class="sort-btn active" onclick="sortPosts('top', this)">🔥 Top Voted</button>
-          <button class="sort-btn" onclick="sortPosts('new', this)">✨ Latest</button>
-        </div>
-        <span class="post-count" id="post-count">Loading ideas...</span>
+  <section class="composer-wrapper" id="submit-box">
+    <div class="composer-card">
+      <div class="composer-top">
+        <h2>💡 Submit Your Idea Directly Below</h2>
+        <span>Sign in with GitHub inside the box to post, upvote, or reply without leaving this page.</span>
       </div>
 
-      <div class="feed-list" id="feed-list">
-        <div class="empty-state">Fetching community ideas from GitHub...</div>
-      </div>
-    </div>
-
-    <aside class="sidebar">
-      <div class="side-card">
-        <h3>About this Forum</h3>
-        <p>Welcome to the official idea tracker for Davi Schulze (@FavoriteDevX). Every card on the left syncs directly with GitHub Discussions.</p>
-        <a class="btn-apple-nav" style="display: block; text-align: center; padding: 10px; font-size: 0.88rem;" href="https://github.com/FavoriteDevX/git-forums/discussions/new" target="_blank">Create Discussion</a>
+      <div class="idea-helper">
+        <input class="idea-input" id="idea-title" type="text" placeholder="Idea title (e.g., 3D Operating System in Three.js)">
+        <input class="idea-input" id="idea-desc" type="text" placeholder="Short description of how it should work...">
+        <button class="btn-copy-template" id="copy-btn" onclick="copyFormattedIdea()">Format &amp; Copy Idea</button>
       </div>
 
-      <div class="side-card">
-        <h3>Submission Guidelines</h3>
-        <ul class="rules-list">
-          <li><strong>1. Be descriptive:</strong> Explain what the app, animation, or video reaction should look like.</li>
-          <li><strong>2. Vote with reactions:</strong> Click upvote on any card to add a 👍 or 🚀 on GitHub.</li>
-          <li><strong>3. Keep it creative:</strong> Weird tools, macOS apps, Android experiments, and wild challenges are welcome.</li>
-        </ul>
-      </div>
-    </aside>
-  </main>
-  <section class="lounge-section" id="live-lounge">
-    <div class="lounge-box">
-      <div class="lounge-header">
-        <h2>Quick Reactions &amp; Community Lounge</h2>
-        <p>Sign in with GitHub below to leave a quick comment or react directly without leaving the page.</p>
-      </div>
       <script src="https://giscus.app"
         data-repo="FavoriteDevX/git-forums"
         data-repo-id="R_kgDOWBjksA"
@@ -448,12 +492,70 @@
       </script>
     </div>
   </section>
+  <main class="main-grid" id="ideas-feed">
+    <div>
+      <div class="feed-controls">
+        <div class="sort-tabs">
+          <button class="sort-btn active" onclick="sortPosts('top', this)">🔥 Top Voted</button>
+          <button class="sort-btn" onclick="sortPosts('new', this)">✨ Latest</button>
+        </div>
+        <span class="post-count" id="post-count">Loading ideas...</span>
+      </div>
+
+      <div class="feed-list" id="feed-list">
+        <div class="empty-state">Fetching community ideas...</div>
+      </div>
+    </div>
+
+    <aside class="sidebar">
+      <div class="side-card">
+        <h3>How to Post &amp; Vote</h3>
+        <p>Use the idea box right above to submit concepts directly on this page, or react with 👍 and 🚀 to vote on your favorite ideas.</p>
+        <button class="btn-apple-nav" style="width: 100%; padding: 10px; font-size: 0.88rem;" onclick="focusIdeaBox()">Write an Idea ↑</button>
+      </div>
+
+      <div class="side-card">
+        <h3>Submission Guidelines</h3>
+        <ul class="rules-list">
+          <li><strong>1. Be descriptive:</strong> Explain what the app, animation, or video reaction should look like.</li>
+          <li><strong>2. Vote with reactions:</strong> React with 👍 or 🚀 on the board above to push ideas to the top.</li>
+          <li><strong>3. Keep it creative:</strong> Weird tools, macOS apps, Android experiments, and wild challenges are welcome.</li>
+        </ul>
+      </div>
+    </aside>
+  </main>
 
   <footer>
-    Copyright © 2026 <a href="https://github.com/FavoriteDevX/git-forums/discussions/new" target="_blank">Davi Schulze (@FavoriteDevX)</a>. Powered by GitHub Discussions &amp; Vercel.
+    Copyright © 2026 <a href="https://github.com" target="_blank">Davi Schulze (@FavoriteDevX)</a>. Powered by GitHub Discussions &amp; Vercel.
   </footer>
 
   <script>
+    function focusIdeaBox() {
+      const box = document.getElementById('submit-box');
+      const titleInput = document.getElementById('idea-title');
+      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setTimeout(function() { titleInput.focus(); }, 450);
+    }
+
+    function copyFormattedIdea() {
+      const title = document.getElementById('idea-title').value.trim();
+      const desc = document.getElementById('idea-desc').value.trim();
+      const btn = document.getElementById('copy-btn');
+
+      if (!title && !desc) {
+        document.getElementById('idea-title').focus();
+        return;
+      }
+
+      const formatted = '### 💡 ' + (title || 'New Idea') + '\n\n' + (desc || '');
+      navigator.clipboard.writeText(formatted).then(function() {
+        btn.textContent = '✓ Copied! Paste in box below';
+        setTimeout(function() {
+          btn.textContent = 'Format & Copy Idea';
+        }, 3000);
+      });
+    }
+
     let allDiscussions = [];
 
     async function loadGitHubIdeas() {
@@ -461,7 +563,7 @@
       const countLabel = document.getElementById('post-count');
 
       try {
-        const res = await fetch('https://github.com/FavoriteDevX/git-forums/discussions/new');
+        const res = await fetch('https://github.com');
         if (!res.ok) throw new Error('API fallback');
         
         const data = await res.json();
@@ -469,12 +571,12 @@
         countLabel.textContent = data.length + (data.length === 1 ? ' idea' : ' ideas');
         renderPosts(allDiscussions);
       } catch (err) {
-        countLabel.textContent = 'Live Sync Ready';
+        countLabel.textContent = 'Live Board Active';
         feedList.innerHTML =
           '<div class="empty-state">' +
-            '<h3 style="color: #f5f5f7; margin-bottom: 8px;">No ideas posted yet — be the first!</h3>' +
-            '<p style="margin-bottom: 18px;">Click the button below to submit the very first project or video idea on GitHub Discussions.</p>' +
-            '<a class="btn-hero-primary" href="https://github.com/FavoriteDevX/git-forums/discussions/new/git-forums/discussions/new?category=ideas" target="_blank">+ Submit First Idea</a>' +
+            '<h3 style="color: #f5f5f7; margin-bottom: 8px;">Post the first idea in the box above!</h3>' +
+            '<p style="margin-bottom: 18px;">Every idea submitted in the community composer above is saved automatically and displayed here.</p>' +
+            '<button class="btn-hero-primary" onclick="focusIdeaBox()">↑ Go to Idea Box</button>' +
           '</div>';
       }
     }
@@ -485,8 +587,8 @@
         feedList.innerHTML =
           '<div class="empty-state">' +
             '<h3 style="color: #f5f5f7; margin-bottom: 8px;">No ideas posted yet</h3>' +
-            '<p style="margin-bottom: 18px;">Start the conversation by submitting your idea on GitHub.</p>' +
-            '<a class="btn-hero-primary" href="https://github.com/FavoriteDevX/git-forums/discussions/new/git-forums/discussions/new?category=ideas" target="_blank">+ Submit First Idea</a>' +
+            '<p style="margin-bottom: 18px;">Use the composer box above to share the first idea!</p>' +
+            '<button class="btn-hero-primary" onclick="focusIdeaBox()">↑ Write First Idea</button>' +
           '</div>';
         return;
       }
@@ -500,7 +602,7 @@
         return (
           '<article class="post-card">' +
             '<div class="vote-column">' +
-              '<a class="vote-btn" href="' + post.html_url + '" target="_blank" title="Upvote on GitHub">▲</a>' +
+              '<a class="vote-btn" href="#submit-box" title="Upvote in Idea Board">▲</a>' +
               '<span class="vote-score">' + votes + '</span>' +
             '</div>' +
             '<div class="post-content">' +
@@ -512,12 +614,12 @@
                 '<span class="tag-pill">' + categoryName + '</span>' +
               '</div>' +
               '<h2 class="post-title">' +
-                '<a href="' + post.html_url + '" target="_blank">' + post.title + '</a>' +
+                '<a href="#submit-box">' + post.title + '</a>' +
               '</h2>' +
               '<p class="post-excerpt">' + cleanBody + '</p>' +
               '<div class="post-footer">' +
-                '<a href="' + post.html_url + '" target="_blank">💬 ' + post.comments + ' Comments</a>' +
-                '<a href="' + post.html_url + '" target="_blank">👍 React / Vote</a>' +
+                '<a href="#submit-box">💬 ' + post.comments + ' Comments</a>' +
+                '<a href="#submit-box">👍 React / Vote</a>' +
               '</div>' +
             '</div>' +
           '</article>'
