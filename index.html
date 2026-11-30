@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FavoriteDevX — Community & Idea Forums</title>
+  <link rel="icon" href="./avatar.jpg" type="image/jpeg">
   <style>
     :root {
       --bg-page: #000000;
@@ -56,7 +57,7 @@
     .nav-brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       font-weight: 600;
       font-size: 0.95rem;
       letter-spacing: -0.01em;
@@ -65,9 +66,11 @@
     }
 
     .nav-brand img {
-      width: 22px;
-      height: 22px;
+      width: 24px;
+      height: 24px;
       border-radius: 50%;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .nav-links {
@@ -364,7 +367,7 @@
   <nav>
     <div class="nav-inner">
       <a class="nav-brand" href="#">
-        <img src="https://githubusercontent.com" alt="FavoriteDevX">
+        <img src="./avatar.jpg" onerror="this.src='https://github.com'" alt="FavoriteDevX">
         <span>FavoriteDevX <span style="font-weight: 400; color: #a1a1a6;">Developer</span></span>
       </a>
       <div class="nav-links">
