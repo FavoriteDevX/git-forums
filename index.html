@@ -23,7 +23,6 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -74,24 +73,11 @@
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .nav-links a {
-      color: #d2d2d7;
-      text-decoration: none;
-      font-size: 0.78rem;
-      transition: color 0.2s;
-    }
-
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a { color: #d2d2d7; text-decoration: none; font-size: 0.78rem; transition: color 0.2s; }
     .nav-links a:hover { color: #ffffff; }
 
-    @media (max-width: 720px) {
-      .nav-links a.hide-mobile { display: none; }
-    }
+    @media (max-width: 720px) { .nav-links a.hide-mobile { display: none; } }
 
     .btn-apple-nav {
       background: var(--accent-blue);
@@ -103,7 +89,6 @@
       border: none;
       cursor: pointer;
       text-decoration: none;
-      transition: background 0.2s;
     }
 
     .btn-apple-nav:hover { background: var(--accent-blue-hover); }
@@ -111,7 +96,7 @@
     .hero-banner {
       position: relative;
       width: 100%;
-      min-height: 500px;
+      min-height: 480px;
       background-color: #202124;
       background-image:
         linear-gradient(180deg, rgba(24, 25, 28, 0.92) 0%, rgba(24, 25, 28, 0.65) 42%, rgba(24, 25, 28, 0.15) 75%, rgba(0, 0, 0, 0.95) 100%),
@@ -124,7 +109,7 @@
       align-items: center;
       justify-content: flex-start;
       text-align: center;
-      padding: 64px 24px 160px;
+      padding: 64px 24px 150px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -150,12 +135,7 @@
       text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
     }
 
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
+    .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 
     .btn-hero-primary {
       background: var(--accent-blue);
@@ -167,7 +147,6 @@
       border: none;
       cursor: pointer;
       text-decoration: none;
-      transition: background 0.2s, transform 0.1s;
     }
 
     .btn-hero-primary:hover { background: var(--accent-blue-hover); }
@@ -182,14 +161,9 @@
       font-size: 0.94rem;
       font-weight: 500;
       text-decoration: none;
-      transition: background 0.2s, border-color 0.2s;
     }
 
-    .btn-hero-secondary:hover {
-      background: rgba(44, 44, 46, 0.9);
-      border-color: rgba(255, 255, 255, 0.45);
-    }
-    /* In-Page Idea Composer Box */
+    .btn-hero-secondary:hover { background: rgba(44, 44, 46, 0.9); }
     .composer-wrapper {
       max-width: 1024px;
       margin: -48px auto 32px;
@@ -204,7 +178,6 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
       border-radius: var(--radius-lg);
       padding: 24px 28px;
-      transition: all 0.25s ease;
     }
 
     .composer-top {
@@ -216,58 +189,47 @@
       flex-wrap: wrap;
     }
 
-    .composer-top h2 {
-      font-size: 1.25rem;
-      font-weight: 600;
-      color: #ffffff;
-    }
+    .composer-top h2 { font-size: 1.22rem; font-weight: 600; color: #ffffff; }
+    .composer-top span { font-size: 0.82rem; color: var(--text-secondary); }
 
-    .composer-top span {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
-    }
-
-    .idea-helper {
+    .idea-form {
       display: grid;
-      grid-template-columns: 1fr 1fr auto;
+      grid-template-columns: 1.4fr 1.8fr 0.9fr auto;
       gap: 10px;
-      margin-bottom: 18px;
     }
 
-    @media (max-width: 720px) {
-      .idea-helper { grid-template-columns: 1fr; }
+    @media (max-width: 820px) {
+      .idea-form { grid-template-columns: 1fr; }
     }
 
     .idea-input {
       background: #2c2c2e;
       border: 1px solid rgba(255, 255, 255, 0.14);
       border-radius: 10px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       color: #ffffff;
       font-family: inherit;
       font-size: 0.9rem;
       outline: none;
     }
 
-    .idea-input:focus {
-      border-color: var(--accent-blue);
-    }
+    .idea-input:focus { border-color: var(--accent-blue); }
 
-    .btn-copy-template {
-      background: #2c2c2e;
-      color: #2997ff;
-      border: 1px solid rgba(41, 151, 255, 0.35);
+    .btn-submit-idea {
+      background: var(--accent-blue);
+      color: #ffffff;
+      border: none;
       border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 0.85rem;
+      padding: 11px 22px;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      transition: background 0.2s;
     }
 
-    .btn-copy-template:hover {
-      background: rgba(41, 151, 255, 0.15);
-    }
+    .btn-submit-idea:hover { background: var(--accent-blue-hover); }
+    .btn-submit-idea:disabled { opacity: 0.6; cursor: not-allowed; }
 
     .main-grid {
       max-width: 1024px;
@@ -279,9 +241,7 @@
       align-items: start;
     }
 
-    @media (max-width: 820px) {
-      .main-grid { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 820px) { .main-grid { grid-template-columns: 1fr; } }
 
     .feed-controls {
       display: flex;
@@ -307,11 +267,7 @@
       cursor: pointer;
     }
 
-    .sort-btn.active, .sort-btn:hover {
-      background: var(--bg-pill);
-      color: var(--text-primary);
-    }
-
+    .sort-btn.active, .sort-btn:hover { background: var(--bg-pill); color: var(--text-primary); }
     .post-count { font-size: 0.82rem; color: var(--text-secondary); }
 
     .feed-list { display: flex; flex-direction: column; gap: 14px; }
@@ -324,13 +280,10 @@
       overflow: hidden;
     }
 
-    .post-card:hover {
-      background: var(--bg-card-hover);
-      border-color: rgba(255, 255, 255, 0.24);
-    }
+    .post-card:hover { background: var(--bg-card-hover); border-color: rgba(255, 255, 255, 0.24); }
 
     .vote-column {
-      width: 56px;
+      width: 58px;
       background: rgba(255, 255, 255, 0.02);
       border-right: 1px solid var(--border);
       display: flex;
@@ -342,19 +295,21 @@
     }
 
     .vote-btn {
+      background: none;
+      border: none;
       color: var(--text-secondary);
-      font-size: 1.1rem;
-      padding: 4px 8px;
+      font-size: 1.15rem;
+      padding: 4px 10px;
       border-radius: 6px;
-      text-decoration: none;
+      cursor: pointer;
     }
 
-    .vote-btn:hover {
+    .vote-btn:hover, .vote-btn.voted {
       color: var(--upvote-orange);
-      background: rgba(255, 69, 0, 0.12);
+      background: rgba(255, 69, 0, 0.14);
     }
 
-    .vote-score { font-size: 0.85rem; font-weight: 700; color: var(--text-primary); }
+    .vote-score { font-size: 0.88rem; font-weight: 700; color: var(--text-primary); }
 
     .post-content { padding: 18px 20px; flex: 1; min-width: 0; }
 
@@ -368,8 +323,6 @@
       flex-wrap: wrap;
     }
 
-    .post-meta img { width: 20px; height: 20px; border-radius: 50%; }
-
     .tag-pill {
       background: rgba(0, 113, 227, 0.18);
       color: #2997ff;
@@ -379,7 +332,7 @@
       font-weight: 600;
     }
 
-    .post-title { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; }
+    .post-title { font-size: 1.15rem; font-weight: 600; margin-bottom: 8px; color: var(--text-primary); }
     .post-title a { color: var(--text-primary); text-decoration: none; }
     .post-title a:hover { color: #2997ff; }
 
@@ -387,30 +340,25 @@
       font-size: 0.92rem;
       color: var(--text-secondary);
       margin-bottom: 14px;
-      overflow: hidden;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
+      white-space: pre-line;
     }
 
     .post-footer { display: flex; align-items: center; gap: 16px; font-size: 0.82rem; }
-    .post-footer a {
+    .post-footer a, .post-footer button {
+      background: none;
+      border: none;
       color: var(--text-secondary);
       text-decoration: none;
       padding: 4px 8px;
       border-radius: 6px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.82rem;
     }
-    .post-footer a:hover { background: var(--bg-pill); color: var(--text-primary); }
+    .post-footer a:hover, .post-footer button:hover { background: var(--bg-pill); color: var(--text-primary); }
 
     .sidebar { display: flex; flex-direction: column; gap: 18px; }
-
-    .side-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px;
-    }
-
+    .side-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 22px; }
     .side-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 10px; color: var(--text-primary); }
     .side-card p { font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 16px; }
 
@@ -464,34 +412,19 @@
   <section class="composer-wrapper" id="submit-box">
     <div class="composer-card">
       <div class="composer-top">
-        <h2>💡 Submit Your Idea Directly Below</h2>
-        <span>Sign in with GitHub inside the box to post, upvote, or reply without leaving this page.</span>
+        <h2>💡 Pitch a New Idea</h2>
+        <span>Posts directly to the community board below &amp; syncs with GitHub.</span>
       </div>
 
-      <div class="idea-helper">
-        <input class="idea-input" id="idea-title" type="text" placeholder="Idea title (e.g., 3D Operating System in Three.js)">
-        <input class="idea-input" id="idea-desc" type="text" placeholder="Short description of how it should work...">
-        <button class="btn-copy-template" id="copy-btn" onclick="copyFormattedIdea()">Format &amp; Copy Idea</button>
-      </div>
-
-      <script src="https://giscus.app"
-        data-repo="FavoriteDevX/git-forums"
-        data-repo-id="R_kgDOWBjksA"
-        data-category="Ideas"
-        data-category-id="DIC_kwDOWBjksM4DMUmg"
-        data-mapping="specific"
-        data-term="General Idea Board"
-        data-strict="0"
-        data-reactions-enabled="1"
-        data-emit-metadata="0"
-        data-input-position="top"
-        data-theme="dark_dimmed"
-        data-lang="en"
-        crossorigin="anonymous"
-        async>
-      </script>
+      <form class="idea-form" onsubmit="submitNewIdea(event)">
+        <input class="idea-input" id="idea-title" type="text" required placeholder="Idea title (e.g., Seed finder for Minecraft)">
+        <input class="idea-input" id="idea-desc" type="text" placeholder="Describe your idea or video concept...">
+        <input class="idea-input" id="idea-author" type="text" placeholder="Your @name (optional)">
+        <button class="btn-submit-idea" id="submit-btn" type="submit">Submit Idea</button>
+      </form>
     </div>
   </section>
+
   <main class="main-grid" id="ideas-feed">
     <div>
       <div class="feed-controls">
@@ -503,14 +436,14 @@
       </div>
 
       <div class="feed-list" id="feed-list">
-        <div class="empty-state">Fetching community ideas...</div>
+        <div class="empty-state">Loading community ideas...</div>
       </div>
     </div>
 
     <aside class="sidebar">
       <div class="side-card">
-        <h3>How to Post &amp; Vote</h3>
-        <p>Use the idea box right above to submit concepts directly on this page, or react with 👍 and 🚀 to vote on your favorite ideas.</p>
+        <h3>About this Forum</h3>
+        <p>Official community board for Davi Schulze (@FavoriteDevX). Submit ideas above and click ▲ to vote on what gets built next.</p>
         <button class="btn-apple-nav" style="width: 100%; padding: 10px; font-size: 0.88rem;" onclick="focusIdeaBox()">Write an Idea ↑</button>
       </div>
 
@@ -518,67 +451,100 @@
         <h3>Submission Guidelines</h3>
         <ul class="rules-list">
           <li><strong>1. Be descriptive:</strong> Explain what the app, animation, or video reaction should look like.</li>
-          <li><strong>2. Vote with reactions:</strong> React with 👍 or 🚀 on the board above to push ideas to the top.</li>
+          <li><strong>2. Vote with ▲:</strong> Click the upvote button on any card to push your favorite ideas to the top.</li>
           <li><strong>3. Keep it creative:</strong> Weird tools, macOS apps, Android experiments, and wild challenges are welcome.</li>
         </ul>
       </div>
     </aside>
   </main>
-
   <footer>
-    Copyright © 2026 <a href="https://github.com" target="_blank">Davi Schulze (@FavoriteDevX)</a>. Powered by GitHub Discussions &amp; Vercel.
+    Copyright © 2026 <a href="https://github.com" target="_blank">Davi Schulze (@FavoriteDevX)</a>. Powered by GitHub &amp; Vercel.
   </footer>
 
   <script>
+    let allIdeas = [];
+
     function focusIdeaBox() {
       const box = document.getElementById('submit-box');
       const titleInput = document.getElementById('idea-title');
-      box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      setTimeout(function() { titleInput.focus(); }, 450);
+      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function() { titleInput.focus(); }, 400);
     }
 
-    function copyFormattedIdea() {
-      const title = document.getElementById('idea-title').value.trim();
-      const desc = document.getElementById('idea-desc').value.trim();
-      const btn = document.getElementById('copy-btn');
-
-      if (!title && !desc) {
-        document.getElementById('idea-title').focus();
-        return;
-      }
-
-      const formatted = '### 💡 ' + (title || 'New Idea') + '\n\n' + (desc || '');
-      navigator.clipboard.writeText(formatted).then(function() {
-        btn.textContent = '✓ Copied! Paste in box below';
-        setTimeout(function() {
-          btn.textContent = 'Format & Copy Idea';
-        }, 3000);
-      });
-    }
-
-    let allDiscussions = [];
-
-    async function loadGitHubIdeas() {
+    async function loadIdeas() {
       const feedList = document.getElementById('feed-list');
       const countLabel = document.getElementById('post-count');
 
       try {
-        const res = await fetch('https://github.com');
-        if (!res.ok) throw new Error('API fallback');
-        
+        const res = await fetch('/api/ideas');
+        if (!res.ok) throw new Error('Failed to load');
         const data = await res.json();
-        allDiscussions = data;
+        allIdeas = data;
         countLabel.textContent = data.length + (data.length === 1 ? ' idea' : ' ideas');
-        renderPosts(allDiscussions);
+        renderPosts(allIdeas);
       } catch (err) {
-        countLabel.textContent = 'Live Board Active';
+        countLabel.textContent = '0 ideas';
         feedList.innerHTML =
           '<div class="empty-state">' +
-            '<h3 style="color: #f5f5f7; margin-bottom: 8px;">Post the first idea in the box above!</h3>' +
-            '<p style="margin-bottom: 18px;">Every idea submitted in the community composer above is saved automatically and displayed here.</p>' +
-            '<button class="btn-hero-primary" onclick="focusIdeaBox()">↑ Go to Idea Box</button>' +
+            '<h3 style="color: #f5f5f7; margin-bottom: 8px;">No ideas yet — submit the first one above!</h3>' +
+            '<p>Type your idea in the box above and click Submit Idea.</p>' +
           '</div>';
       }
+    }
+
+    async function submitNewIdea(event) {
+      event.preventDefault();
+      const titleInput = document.getElementById('idea-title');
+      const descInput = document.getElementById('idea-desc');
+      const authorInput = document.getElementById('idea-author');
+      const btn = document.getElementById('submit-btn');
+
+      btn.disabled = true;
+      btn.textContent = 'Posting...';
+
+      try {
+        const res = await fetch('/api/ideas', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: titleInput.value,
+            description: descInput.value,
+            author: authorInput.value
+          })
+        });
+
+        if (!res.ok) throw new Error('Error posting');
+
+        titleInput.value = '';
+        descInput.value = '';
+        btn.textContent = '✓ Posted!';
+        await loadIdeas();
+
+        setTimeout(function() {
+          btn.disabled = false;
+          btn.textContent = 'Submit Idea';
+        }, 1800);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Error — Try Again';
+        setTimeout(function() { btn.textContent = 'Submit Idea'; }, 2500);
+      }
+    }
+
+    async function upvoteIdea(issueNumber, btn) {
+      if (btn.classList.contains('voted')) return;
+      btn.classList.add('voted');
+
+      const scoreEl = btn.nextElementSibling;
+      scoreEl.textContent = parseInt(scoreEl.textContent || '0', 10) + 1;
+
+      try {
+        await fetch('/api/ideas', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ issueNumber: issueNumber })
+        });
+      } catch (e) {}
     }
 
     function renderPosts(posts) {
@@ -587,39 +553,39 @@
         feedList.innerHTML =
           '<div class="empty-state">' +
             '<h3 style="color: #f5f5f7; margin-bottom: 8px;">No ideas posted yet</h3>' +
-            '<p style="margin-bottom: 18px;">Use the composer box above to share the first idea!</p>' +
-            '<button class="btn-hero-primary" onclick="focusIdeaBox()">↑ Write First Idea</button>' +
+            '<p>Use the form above to submit the very first idea!</p>' +
           '</div>';
         return;
       }
 
       feedList.innerHTML = posts.map(function(post) {
-        const votes = post.reactions ? post.reactions.total_count : 0;
+        const votes = post.reactions ? (post.reactions['+1'] || post.reactions.total_count || 0) : 0;
         const date = new Date(post.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-        const categoryName = post.category ? post.category.name : 'Idea';
-        const cleanBody = (post.body || 'No description provided.').replace(/[#>*`]/g, '');
+        const rawBody = post.body || '';
+        const authorMatch = rawBody.match(/Submitted via FavoriteDevX Forum by \*\*(.+?)\*\*/);
+        const authorName = authorMatch ? authorMatch[1] : ('@' + post.user.login);
+        const cleanBody = rawBody.split('\n\n---\n')[0] || 'No description provided.';
 
         return (
           '<article class="post-card">' +
             '<div class="vote-column">' +
-              '<a class="vote-btn" href="#submit-box" title="Upvote in Idea Board">▲</a>' +
+              '<button class="vote-btn" onclick="upvoteIdea(' + post.number + ', this)" title="Upvote this idea">▲</button>' +
               '<span class="vote-score">' + votes + '</span>' +
             '</div>' +
             '<div class="post-content">' +
               '<div class="post-meta">' +
-                '<img src="' + post.user.avatar_url + '" alt="' + post.user.login + '">' +
-                '<span>Posted by <strong>@' + post.user.login + '</strong></span>' +
+                '<span>Posted by <strong>' + escapeHtml(authorName) + '</strong></span>' +
                 '<span>•</span>' +
                 '<span>' + date + '</span>' +
-                '<span class="tag-pill">' + categoryName + '</span>' +
+                '<span class="tag-pill">Idea</span>' +
               '</div>' +
               '<h2 class="post-title">' +
-                '<a href="#submit-box">' + post.title + '</a>' +
+                '<a href="' + post.html_url + '" target="_blank">' + escapeHtml(post.title) + '</a>' +
               '</h2>' +
-              '<p class="post-excerpt">' + cleanBody + '</p>' +
+              '<p class="post-excerpt">' + escapeHtml(cleanBody) + '</p>' +
               '<div class="post-footer">' +
-                '<a href="#submit-box">💬 ' + post.comments + ' Comments</a>' +
-                '<a href="#submit-box">👍 React / Vote</a>' +
+                '<button onclick="upvoteIdea(' + post.number + ', this.closest(\'.post-card\').querySelector(\'.vote-btn\'))">▲ Upvote</button>' +
+                '<a href="' + post.html_url + '" target="_blank">💬 ' + post.comments + ' Comments on GitHub ↗</a>' +
               '</div>' +
             '</div>' +
           '</article>'
@@ -627,14 +593,22 @@
       }).join('');
     }
 
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
     function sortPosts(type, btn) {
       document.querySelectorAll('.sort-btn').forEach(function(b) { b.classList.remove('active'); });
       btn.classList.add('active');
 
-      const sorted = allDiscussions.slice();
+      const sorted = allIdeas.slice();
       if (type === 'top') {
         sorted.sort(function(a, b) {
-          return (b.reactions ? b.reactions.total_count : 0) - (a.reactions ? a.reactions.total_count : 0);
+          const va = a.reactions ? (a.reactions['+1'] || a.reactions.total_count || 0) : 0;
+          const vb = b.reactions ? (b.reactions['+1'] || b.reactions.total_count || 0) : 0;
+          return vb - va;
         });
       } else {
         sorted.sort(function(a, b) {
@@ -644,7 +618,7 @@
       renderPosts(sorted);
     }
 
-    loadGitHubIdeas();
+    loadIdeas();
   </script>
 </body>
 </html>
